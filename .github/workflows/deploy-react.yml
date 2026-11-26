@@ -36,4 +36,3 @@ jobs:
             --exclude 'actions-runner/' \
             dist/ /var/www/cicd-react/
           sudo nginx -t && sudo systemctl reload nginx
-EOF
