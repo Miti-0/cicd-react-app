@@ -1,38 +1,39 @@
 name: CI/CD React App
 
 on:
-push:
-branches:
-  - main
+  push:
+    branches:
+      - main
 
 jobs:
-build-and-deploy:
-runs-on: self-hosted
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+  build-and-deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Setup Node.js 20
-    uses: actions/setup-node@v4
-    with:
-      node-version: '20'
-      cache: 'npm'
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
 
-  - name: Install dependencies
-    run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-  - name: Build production bundle
-    run: npm run build
+      - name: Build production bundle
+        run: npm run build
 
-  - name: Upload dist artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: cicd-react-dist
-      path: dist/
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cicd-react-dist
+          path: dist/
 
-  - name: Deploy dist to /var/www/cicd-react/
-    run: |
-      rsync -av --delete \
-        --exclude 'actions-runner/' \
-        dist/ /var/www/cicd-react/
-      sudo nginx -t && sudo systemctl reload nginx
+      - name: Deploy dist to /var/www/cicd-react/
+        run: |
+          rsync -av --delete \
+            --exclude 'actions-runner/' \
+            dist/ /var/www/cicd-react/
+          sudo nginx -t && sudo systemctl reload nginx
+EOF
